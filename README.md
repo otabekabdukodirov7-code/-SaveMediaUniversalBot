@@ -83,3 +83,13 @@ Upload files to GitHub. On Render create a Web Service, connect repository, sele
 python-telegram-bot>=21,<23
 aiohttp>=3.10,<4
 yt-dlp
+
+## Render deployment
+
+1. Open Render and use **New > Blueprint**.
+2. Connect this repository and select `render.yaml`.
+3. Set `BOT_TOKEN` to a new token from BotFather.
+4. Set `ADMIN_ID` to the numeric Telegram user ID.
+5. Deploy the service. Render's `RENDER_EXTERNAL_URL` is detected automatically.
+
+Rotate the bot token before deployment if it has ever been shared outside BotFather.

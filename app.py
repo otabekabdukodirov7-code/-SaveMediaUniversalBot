@@ -26,7 +26,13 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 
 TOKEN = os.environ["BOT_TOKEN"]
 ADMIN = int(os.getenv("ADMIN_ID", "0"))
-BASE = os.environ["PUBLIC_URL"].rstrip("/")
+BASE = (
+    os.getenv("PUBLIC_URL")
+    or os.getenv("RENDER_EXTERNAL_URL")
+    or ""
+).rstrip("/")
+if not BASE:
+    raise RuntimeError("PUBLIC_URL or RENDER_EXTERNAL_URL must be set")
 SECRET = os.getenv("WEBHOOK_SECRET") or secrets.token_hex(24)
 DB = sqlite3.connect(os.getenv("DB_PATH", "users.db"))
 DB.execute(
